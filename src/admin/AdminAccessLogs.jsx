@@ -452,7 +452,7 @@ export default function AdminAccessLogs() {
 
   // Normalized device counts mapping (from deviceCounts or deviceBreakdown)
   const deviceCountsMap = useMemo(() => {
-    const map = { Desktop: 0, Mobile: 0, Tablet: 0 };
+    const map = { Desktop: 0, Mobile: 0 };
     if (stats?.deviceCounts && typeof stats.deviceCounts === "object") {
       Object.entries(stats.deviceCounts).forEach(([k, v]) => {
         const key = k.charAt(0).toUpperCase() + k.slice(1).toLowerCase();
@@ -773,14 +773,14 @@ export default function AdminAccessLogs() {
                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">
                   Phân bố thiết bị
                 </span>
-                <div className="grid grid-cols-3 gap-2">
-                  {["Desktop", "Mobile", "Tablet"].map((dev) => {
+                <div className="grid grid-cols-2 gap-2">
+                  {["Desktop", "Mobile"].map((dev) => {
                     const count = deviceCountsMap[dev] || 0;
-                    const pct = totalDeviceVisits > 0 ? Math.round((count / totalDeviceVisits) * 100) : 0;
+                    const pct = totalDeviceVisits > 0 ? Math.round((count / totalDeviceVisits) * 100) : (dev === "Desktop" ? 100 : 0);
                     return (
                       <div
                         key={dev}
-                        className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-750 text-center"
+                        className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-750 text-center"
                       >
                         <div className="flex justify-center mb-1">
                           <DeviceIcon device={dev} />
@@ -846,7 +846,6 @@ export default function AdminAccessLogs() {
                   <option value="">Tất cả thiết bị</option>
                   <option value="Desktop">Desktop</option>
                   <option value="Mobile">Mobile</option>
-                  <option value="Tablet">Tablet</option>
                 </select>
               </div>
             </div>
