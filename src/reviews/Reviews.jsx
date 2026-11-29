@@ -448,19 +448,19 @@ function WebsiteReviewCard({ item, onEdit, onDelete }) {
       {/* Admin Reply Section */}
       {item.adminReply && (
         <div className="mt-3 p-4 bg-gradient-to-r from-sky-50/80 to-blue-50/60 dark:from-sky-950/40 dark:to-blue-950/30 border border-sky-200 dark:border-sky-900/60 rounded-2xl space-y-2">
-          <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-[#002d54] dark:text-sky-300">
+          <div className="flex items-center justify-between flex-wrap gap-2 text-xs sm:text-sm font-bold text-[#002d54] dark:text-sky-300">
             <span className="flex items-center gap-1.5">
               <span className="text-sm">🛡️</span>
               <span>Phản hồi từ {item.repliedBy || 'Ban Quản Trị WAYVEE'}</span>
             </span>
             {item.repliedAt && (
-              <span className="text-[11px] text-slate-400 font-normal">
+              <span className="text-xs text-slate-400 font-normal">
                 {new Date(item.repliedAt).toLocaleString('vi-VN')}
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-white/70 dark:bg-slate-900/70 p-3 rounded-xl border border-sky-100 dark:border-sky-900/40">
-            {item.adminReply}
+          <p className="text-sm sm:text-[15px] text-slate-800 dark:text-slate-100 leading-relaxed bg-white/70 dark:bg-slate-900/70 p-3.5 rounded-xl border border-sky-100 dark:border-sky-900/40 italic">
+            “{item.adminReply}”
           </p>
         </div>
       )}

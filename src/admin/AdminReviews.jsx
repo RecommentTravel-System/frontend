@@ -351,11 +351,11 @@ function WebsiteReviewDetailModal({ review, onClose, onReplySuccess, onReplyDele
 
             {review.adminReply && !isEditing ? (
               <div className="space-y-1.5">
-                <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-sky-200 dark:border-sky-900/60 leading-relaxed">
-                  {review.adminReply}
+                <p className="text-sm sm:text-[15px] text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-sky-200 dark:border-sky-900/60 leading-relaxed italic">
+                  “{review.adminReply}”
                 </p>
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
-                  <span>Người trả lời: <strong>{review.repliedBy || "Ban Quản Trị WAYVEE"}</strong></span>
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span>Người trả lời: <strong className="text-slate-700 dark:text-slate-200">{review.repliedBy || "Ban Quản Trị WAYVEE"}</strong></span>
                   {review.repliedAt && <span>{new Date(review.repliedAt).toLocaleString("vi-VN")}</span>}
                 </div>
               </div>
@@ -541,16 +541,18 @@ function WebsiteReviewAdminCard({ review, onViewDetail, onPreviewMedia }) {
 
           {/* Admin reply snippet */}
           {review.adminReply && (
-            <div className="p-3 bg-sky-50/50 dark:bg-sky-950/30 rounded-xl border border-sky-200/70 dark:border-sky-900/50 text-xs text-slate-700 dark:text-slate-300 space-y-1">
-              <div className="flex items-center justify-between font-bold text-[#002d54] dark:text-sky-300 text-[11px]">
+            <div className="p-3.5 bg-sky-50/70 dark:bg-sky-950/40 rounded-xl border border-sky-200/80 dark:border-sky-900/60 space-y-1.5">
+              <div className="flex items-center justify-between font-bold text-[#002d54] dark:text-sky-300 text-xs sm:text-sm">
                 <span>🛡️ Phản hồi từ Ban Quản Trị:</span>
                 {review.repliedAt && (
-                  <span className="font-normal text-slate-400 text-[10px]">
+                  <span className="font-normal text-slate-500 dark:text-slate-400 text-xs">
                     {new Date(review.repliedAt).toLocaleString("vi-VN")}
                   </span>
                 )}
               </div>
-              <p className="italic">“{review.adminReply}”</p>
+              <p className="text-sm sm:text-[15px] text-slate-800 dark:text-slate-100 italic leading-relaxed">
+                “{review.adminReply}”
+              </p>
             </div>
           )}
 
