@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { submitWebsiteReview, updateWebsiteReview, uploadWebsiteReviewMedia } from "~/shared/services/website-review-api";
 
 const RATING_DESCRIPTIONS = {

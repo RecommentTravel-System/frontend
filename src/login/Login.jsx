@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import './Login.css';
-import FormCard from '../components/FormCard.jsx';
-import BrandLogo from '../components/BrandLogo.jsx';
+import iconImg from '../assets/icon.png';
 import { getLocalizedErrorMessage } from '../shared/lib/error-codes';
 
 export default function Login({
@@ -16,6 +14,7 @@ export default function Login({
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
+  const [forgotNotif, setForgotNotif] = useState(false);
 
   const runAction = async (action) => {
     if (pending) return;
@@ -27,7 +26,8 @@ export default function Login({
       setError(
         getLocalizedErrorMessage(failure) ||
         failure?.response?.message ||
-        failure?.message
+        failure?.message ||
+        'Đã có lỗi xảy ra. Vui lòng thử lại!'
       );
     } finally {
       setPending(false);
@@ -44,122 +44,330 @@ export default function Login({
     runAction(() => onSubmit({ email: email.trim().toLowerCase(), password }));
   };
 
+  const handleForgotPassword = () => {
+    setForgotNotif(true);
+    setTimeout(() => setForgotNotif(false), 6000);
+  };
+
   return (
-    <div className="login-page">
-      <FormCard title="Log in or sign up" onClose={onClose}>
-        <div className="auth-brand">
-          <BrandLogo />
-        </div>
-        <h1>Welcome to Wayvee</h1>
-        <p className="auth-note">
-          Đăng nhập để khám phá các địa điểm và quản lý lịch trình của bạn.
-        </p>
-
-        {message && (
-          <p role="status" className="auth-feedback auth-info">
-            {message}
-          </p>
-        )}
-        {error && (
-          <p role="alert" className="auth-feedback auth-error">
-            {error}
-          </p>
-        )}
-
-        <form onSubmit={handleSubmit} className="login-form" noValidate>
-          <div className="field-group">
-            <label htmlFor="email">Email address</label>
-            <input
-              id="email"
-              type="email"
-              autoComplete="username"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
-              required
-            />
+    <div className="min-h-screen w-full flex bg-[#f4f7f8] font-sans text-slate-800 antialiased selection:bg-[#00a3e0]/20 selection:text-[#00a3e0]">
+      {/* =========================================================================
+          LEFT PANEL: BRAND STORY & KEY VALUE PROPOSITIONS (THEMED FOR WAYVEE)
+          ========================================================================= */}
+      <div className="hidden md:flex md:w-[48%] lg:w-[46%] xl:w-[44%] bg-gradient-to-b from-[#0b3846] via-[#092e3a] to-[#062029] p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden select-none">
+        
+        {/* Top: Logo & Brand Name */}
+        <div className="relative z-10 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-2 flex items-center justify-center shadow-md">
+            <img src={iconImg} alt="Wayvee Logo" className="w-full h-full object-contain" />
           </div>
+          <span className="text-2xl font-black text-white tracking-tight">Wayvee</span>
+        </div>
 
-          <div className="field-group">
-            <label htmlFor="password">Password</label>
-            <div className="password-input-wrapper">
-              <input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                required
-              />
-              <button
-                type="button"
-                className="password-toggle-btn"
-                onClick={() => setShowPassword((prev) => !prev)}
-                title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                tabIndex="-1"
-              >
-                {showPassword ? (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
-                    <line x1="3" y1="3" x2="21" y2="21" />
-                  </svg>
-                ) : (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                )}
-              </button>
+        {/* Center: Main Headline & 4 Feature Rows */}
+        <div className="relative z-10 my-auto py-8">
+          <h1 className="text-3xl lg:text-4xl xl:text-[42px] font-black text-white leading-[1.22] tracking-tight mb-8">
+            Chuyến đi của bạn luôn có Wayvee đồng hành
+          </h1>
+
+          <div className="space-y-0 text-white/95">
+            {/* Feature 1 */}
+            <div className="flex items-center gap-4 py-4 border-t border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-300 shrink-0 shadow-xs">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+              </div>
+              <span className="font-bold text-sm lg:text-[15px] text-white/90">
+                Lập lịch trình thông minh với AI
+              </span>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="flex items-center gap-4 py-4 border-t border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-300 shrink-0 shadow-xs">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <span className="font-bold text-sm lg:text-[15px] text-white/90">
+                Khám phá hàng nghìn địa điểm hot
+              </span>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="flex items-center gap-4 py-4 border-t border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-300 shrink-0 shadow-xs">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span className="font-bold text-sm lg:text-[15px] text-white/90">
+                Tối ưu ngân sách &amp; thời gian di chuyển
+              </span>
+            </div>
+
+            {/* Feature 4 */}
+            <div className="flex items-center gap-4 py-4 border-t border-b border-white/10">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-300 shrink-0 shadow-xs">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                </svg>
+              </div>
+              <span className="font-bold text-sm lg:text-[15px] text-white/90">
+                Cộng đồng đánh giá địa điểm chân thực
+              </span>
             </div>
           </div>
+        </div>
 
-          <button type="submit" className="primary-btn" disabled={pending}>
-            {pending ? (
-              <span className="btn-loading-content">
-                <span className="spinner" />
-                Đang đăng nhập…
-              </span>
-            ) : (
-              'Continue'
-            )}
+        {/* Bottom: Stylized Scenic Travel Illustration */}
+        <div className="relative -mx-8 sm:-mx-12 lg:-mx-16 -mb-8 sm:-mb-12 lg:-mb-16 h-36 lg:h-44 pointer-events-none opacity-90 overflow-hidden">
+          <svg className="w-full h-full object-cover" viewBox="0 0 500 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Distant Hills */}
+            <path d="M0 110C120 70 240 130 380 90C440 70 480 85 500 95V160H0V110Z" fill="#082935" />
+            
+            {/* Midground Island / Wave */}
+            <path d="M0 130C80 115 180 145 280 120C360 100 450 135 500 125V160H0V130Z" fill="#0d4657" />
+            
+            {/* Foreground Wave / Shore */}
+            <path d="M0 145C100 135 220 155 350 140C420 130 480 142 500 140V160H0V145Z" fill="#145d73" />
+            
+            {/* Small Sailboat Accent */}
+            <g transform="translate(370, 75)">
+              <path d="M0 14L8 18L16 14L14 17L2 17L0 14Z" fill="#f59e0b" />
+              <path d="M8 2V14M8 2L15 12H8M8 4L2 12H8" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+
+            {/* Stylized Palm / Coastal Trees */}
+            <g transform="translate(40, 100)">
+              <path d="M12 28C13 18 10 8 18 2" stroke="#051921" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="18" cy="2" r="7" fill="#10b981" />
+              <circle cx="23" cy="4" r="5" fill="#34d399" />
+              <circle cx="13" cy="4" r="5" fill="#059669" />
+            </g>
+            <g transform="translate(110, 115)">
+              <path d="M10 24C12 16 9 8 15 2" stroke="#051921" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="15" cy="2" r="6" fill="#10b981" />
+              <circle cx="19" cy="4" r="4.5" fill="#34d399" />
+            </g>
+            <g transform="translate(190, 125)">
+              <path d="M10 20C11 14 9 7 14 2" stroke="#051921" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="14" cy="2" r="5.5" fill="#10b981" />
+            </g>
+            <g transform="translate(260, 122)">
+              <path d="M10 22C12 15 9 7 15 2" stroke="#051921" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="15" cy="2" r="6" fill="#059669" />
+            </g>
+            <g transform="translate(440, 120)">
+              <path d="M12 22C11 15 14 7 8 2" stroke="#051921" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="8" cy="2" r="6.5" fill="#10b981" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          RIGHT PANEL: LOGIN FORM (EXACT MATCHING GREENOVA UI STRUCTURE)
+          ========================================================================= */}
+      <div className="flex-1 flex flex-col justify-between p-4 sm:p-8 lg:p-12 relative min-h-screen">
+        
+        {/* Top-Left: "← Về trang đầu" Back Button */}
+        <div className="w-full max-w-[460px] mx-auto pt-2 sm:pt-4 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-white text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all cursor-pointer group"
+          >
+            <span className="transition-transform group-hover:-translate-x-0.5">←</span>
+            <span>Về trang đầu</span>
           </button>
-        </form>
 
-        <div className="social-divider">
-          <span className="line" />
-          <span className="text">or</span>
-          <span className="line" />
+          {/* Small Mobile Brand Icon */}
+          <div className="md:hidden flex items-center gap-2">
+            <img src={iconImg} alt="Wayvee" className="w-6 h-6 object-contain" />
+            <span className="font-extrabold text-base text-slate-900 tracking-tight">Wayvee</span>
+          </div>
         </div>
 
-        <div className="social-list">
-          <SocialButton
-            disabled={pending}
-            onClick={() => {
-              if (onGoogle) runAction(onGoogle);
-            }}
-            icon={<GoogleIcon />}
-            label="Continue with Google"
-          />
+        {/* Center: The Main Login Card */}
+        <div className="my-auto py-6 flex justify-center items-center w-full">
+          <div className="bg-white rounded-[32px] p-7 sm:p-10 shadow-xl shadow-slate-200/50 border border-slate-100 max-w-[460px] w-full">
+            
+            {/* Title & Subtitle */}
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Chào bạn quay lại
+            </h2>
+            <p className="text-slate-500 text-xs sm:text-sm mt-1.5 mb-6 leading-relaxed">
+              Nhập email và mật khẩu để tiếp tục hành trình của bạn.
+            </p>
+
+            {/* Notification messages */}
+            {message && (
+              <div role="status" className="mb-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold flex items-center gap-2">
+                <span className="text-base">✓</span>
+                <span>{message}</span>
+              </div>
+            )}
+            {error && (
+              <div role="alert" className="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold flex items-center gap-2">
+                <span className="text-base">⚠️</span>
+                <span>{error}</span>
+              </div>
+            )}
+            {forgotNotif && (
+              <div className="mb-5 p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-800 text-xs sm:text-sm font-semibold">
+                ℹ️ Vui lòng liên hệ quản trị viên qua email hỗ trợ để được cấp lại mật khẩu cho tài khoản của bạn!
+              </div>
+            )}
+
+            {/* Form */}
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              
+              {/* Field: Email */}
+              <div>
+                <label htmlFor="login-email" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">
+                  Email
+                </label>
+                <div className="relative rounded-2xl bg-[#f0f5f7] border border-transparent focus-within:border-[#00a3e0] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#00a3e0]/10 flex items-center px-4 py-3.5 transition-all">
+                  {/* Mail icon */}
+                  <svg className="w-5 h-5 text-slate-400 shrink-0 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <input
+                    id="login-email"
+                    type="email"
+                    autoComplete="username"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="ten@gmail.com"
+                    className="w-full bg-transparent border-0 outline-none text-slate-900 text-sm placeholder:text-slate-400 font-medium"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Field: Password */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label htmlFor="login-password" className="text-xs font-bold text-slate-800 uppercase tracking-wider block">
+                    Mật khẩu
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleForgotPassword}
+                    className="text-xs font-semibold text-slate-600 hover:text-[#c44d18] transition-colors cursor-pointer"
+                  >
+                    Quên mật khẩu?
+                  </button>
+                </div>
+                <div className="relative rounded-2xl bg-[#f0f5f7] border border-transparent focus-within:border-[#00a3e0] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#00a3e0]/10 flex items-center px-4 py-3.5 transition-all">
+                  {/* Lock icon */}
+                  <svg className="w-5 h-5 text-slate-400 shrink-0 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <input
+                    id="login-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Nhập mật khẩu"
+                    className="w-full bg-transparent border-0 outline-none text-slate-900 text-sm placeholder:text-slate-400 font-medium pr-2"
+                    required
+                  />
+                  {/* Toggle eye button */}
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-0.5 focus:outline-none"
+                    title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                    tabIndex="-1"
+                  >
+                    {showPassword ? (
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                      </svg>
+                    ) : (
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Submit Button: Warm Orange/Terracotta Accent (Exact Match to Design) */}
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={pending}
+                  className="w-full py-4 rounded-2xl bg-[#c44d18] hover:bg-[#b04313] active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-[#c44d18]/25 hover:shadow-xl hover:shadow-[#c44d18]/35 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  {pending ? (
+                    <span className="flex items-center gap-2">
+                      <svg className="w-5 h-5 animate-spin text-white" viewBox="0 0 24 24" fill="none">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
+                      </svg>
+                      <span>Đang đăng nhập…</span>
+                    </span>
+                  ) : (
+                    <>
+                      <span>Đăng nhập</span>
+                      <span className="text-lg leading-none font-bold">→</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Social Login Divider & Button */}
+              <div className="relative py-2 flex items-center justify-center">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-slate-200" />
+                </div>
+                <span className="relative bg-white px-3 text-xs text-slate-400 font-semibold uppercase tracking-wider">
+                  hoặc
+                </span>
+              </div>
+
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => {
+                  if (onGoogle) runAction(onGoogle);
+                }}
+                className="w-full py-3.5 px-4 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-700 font-bold text-sm shadow-2xs flex items-center justify-center gap-3 transition-all cursor-pointer disabled:opacity-50"
+              >
+                <GoogleIcon />
+                <span>Tiếp tục với Google</span>
+              </button>
+            </form>
+
+            {/* Bottom: "Chưa có tài khoản? Đăng ký" */}
+            <div className="text-center pt-6 text-xs sm:text-sm text-slate-600">
+              <span>Chưa có tài khoản? </span>
+              <button
+                type="button"
+                onClick={onSignUp}
+                className="font-bold text-[#c44d18] hover:text-[#a03810] hover:underline cursor-pointer transition-colors"
+              >
+                Đăng ký
+              </button>
+            </div>
+
+          </div>
         </div>
 
-        <p className="signup-text">Don't have account yet</p>
-        <button type="button" className="link-btn" onClick={onSignUp}>
-          Sign up
-        </button>
-      </FormCard>
+        {/* Bottom space filler for symmetric balance */}
+        <div className="w-full max-w-[460px] mx-auto pb-2 text-center text-xs text-slate-400">
+          © {new Date().getFullYear()} Wayvee Travel System. Mọi quyền được bảo lưu.
+        </div>
+
+      </div>
     </div>
-  );
-}
-
-function SocialButton({ onClick, icon, label, disabled = false }) {
-  return (
-    <button type="button" className="social-btn" onClick={onClick} disabled={disabled}>
-      {icon}
-      {label}
-    </button>
   );
 }
 
