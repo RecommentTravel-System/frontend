@@ -50,12 +50,16 @@ export default function Login({
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-[#f4f7f8] font-sans text-slate-800 antialiased selection:bg-[#00a3e0]/20 selection:text-[#00a3e0]">
+    <div className="min-h-screen w-full flex bg-[#f8fafc] font-sans text-slate-800 antialiased selection:bg-[#00a3e0]/20 selection:text-[#00a3e0]">
       {/* =========================================================================
-          LEFT PANEL: BRAND STORY & KEY VALUE PROPOSITIONS (THEMED FOR WAYVEE)
+          LEFT PANEL: BRAND STORY (WAYVEE NAVY & OCEAN CYAN COLOR PALETTE)
           ========================================================================= */}
-      <div className="hidden md:flex md:w-[48%] lg:w-[46%] xl:w-[44%] bg-gradient-to-b from-[#0b3846] via-[#092e3a] to-[#062029] p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden select-none">
+      <div className="hidden md:flex md:w-[48%] lg:w-[46%] xl:w-[44%] bg-gradient-to-b from-[#002d54] via-[#0b2545] to-[#041527] p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden select-none">
         
+        {/* Subtle Ambient Glow */}
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#00a3e0]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 -right-32 w-80 h-80 bg-[#00a8e8]/10 rounded-full blur-3xl pointer-events-none" />
+
         {/* Top: Logo & Brand Name */}
         <div className="relative z-10 flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-2 flex items-center justify-center shadow-md">
@@ -73,7 +77,7 @@ export default function Login({
           <div className="space-y-0 text-white/95">
             {/* Feature 1 */}
             <div className="flex items-center gap-4 py-4 border-t border-white/10">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-300 shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#00a3e0]/20 border border-[#00a3e0]/35 flex items-center justify-center text-[#38bdf8] shrink-0 shadow-xs">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                 </svg>
@@ -85,7 +89,7 @@ export default function Login({
 
             {/* Feature 2 */}
             <div className="flex items-center gap-4 py-4 border-t border-white/10">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-300 shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#00a3e0]/20 border border-[#00a3e0]/35 flex items-center justify-center text-[#38bdf8] shrink-0 shadow-xs">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -98,7 +102,7 @@ export default function Login({
 
             {/* Feature 3 */}
             <div className="flex items-center gap-4 py-4 border-t border-white/10">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-300 shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#00a3e0]/20 border border-[#00a3e0]/35 flex items-center justify-center text-[#38bdf8] shrink-0 shadow-xs">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -110,7 +114,7 @@ export default function Login({
 
             {/* Feature 4 */}
             <div className="flex items-center gap-4 py-4 border-t border-b border-white/10">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-teal-300 shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#00a3e0]/20 border border-[#00a3e0]/35 flex items-center justify-center text-[#38bdf8] shrink-0 shadow-xs">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                 </svg>
@@ -122,54 +126,55 @@ export default function Login({
           </div>
         </div>
 
-        {/* Bottom: Stylized Scenic Travel Illustration */}
-        <div className="relative -mx-8 sm:-mx-12 lg:-mx-16 -mb-8 sm:-mb-12 lg:-mb-16 h-36 lg:h-44 pointer-events-none opacity-90 overflow-hidden">
+        {/* Bottom: Stylized Ocean Waves & Coastal Travel Vector Illustration */}
+        <div className="relative -mx-8 sm:-mx-12 lg:-mx-16 -mb-8 sm:-mb-12 lg:-mb-16 h-36 lg:h-44 pointer-events-none opacity-95 overflow-hidden">
           <svg className="w-full h-full object-cover" viewBox="0 0 500 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {/* Distant Hills */}
-            <path d="M0 110C120 70 240 130 380 90C440 70 480 85 500 95V160H0V110Z" fill="#082935" />
+            {/* Distant Ocean Horizon */}
+            <path d="M0 110C120 75 240 125 380 90C440 75 480 85 500 95V160H0V110Z" fill="#061f38" />
             
-            {/* Midground Island / Wave */}
-            <path d="M0 130C80 115 180 145 280 120C360 100 450 135 500 125V160H0V130Z" fill="#0d4657" />
+            {/* Midground Waves */}
+            <path d="M0 128C80 115 180 145 280 122C360 102 450 132 500 124V160H0V128Z" fill="#003566" />
             
-            {/* Foreground Wave / Shore */}
-            <path d="M0 145C100 135 220 155 350 140C420 130 480 142 500 140V160H0V145Z" fill="#145d73" />
+            {/* Foreground Cyan Wave */}
+            <path d="M0 144C100 134 220 154 350 140C420 132 480 142 500 140V160H0V144Z" fill="#005b8e" />
+            <path d="M0 152C140 146 260 158 380 150C440 146 480 152 500 152V160H0V152Z" fill="#00a3e0" opacity="0.3" />
             
-            {/* Small Sailboat Accent */}
-            <g transform="translate(370, 75)">
+            {/* Sailboat */}
+            <g transform="translate(370, 72)">
               <path d="M0 14L8 18L16 14L14 17L2 17L0 14Z" fill="#f59e0b" />
               <path d="M8 2V14M8 2L15 12H8M8 4L2 12H8" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
             </g>
 
-            {/* Stylized Palm / Coastal Trees */}
-            <g transform="translate(40, 100)">
-              <path d="M12 28C13 18 10 8 18 2" stroke="#051921" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="18" cy="2" r="7" fill="#10b981" />
-              <circle cx="23" cy="4" r="5" fill="#34d399" />
-              <circle cx="13" cy="4" r="5" fill="#059669" />
+            {/* Coastal Coconut / Palm Trees */}
+            <g transform="translate(40, 96)">
+              <path d="M12 28C13 18 10 8 18 2" stroke="#04121d" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="18" cy="2" r="7" fill="#00a3e0" />
+              <circle cx="23" cy="4" r="5" fill="#38bdf8" />
+              <circle cx="13" cy="4" r="5" fill="#0284c7" />
             </g>
-            <g transform="translate(110, 115)">
-              <path d="M10 24C12 16 9 8 15 2" stroke="#051921" strokeWidth="2" strokeLinecap="round" />
-              <circle cx="15" cy="2" r="6" fill="#10b981" />
-              <circle cx="19" cy="4" r="4.5" fill="#34d399" />
+            <g transform="translate(110, 112)">
+              <path d="M10 24C12 16 9 8 15 2" stroke="#04121d" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="15" cy="2" r="6" fill="#00a3e0" />
+              <circle cx="19" cy="4" r="4.5" fill="#38bdf8" />
             </g>
-            <g transform="translate(190, 125)">
-              <path d="M10 20C11 14 9 7 14 2" stroke="#051921" strokeWidth="1.8" strokeLinecap="round" />
-              <circle cx="14" cy="2" r="5.5" fill="#10b981" />
+            <g transform="translate(190, 122)">
+              <path d="M10 20C11 14 9 7 14 2" stroke="#04121d" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="14" cy="2" r="5.5" fill="#0284c7" />
             </g>
-            <g transform="translate(260, 122)">
-              <path d="M10 22C12 15 9 7 15 2" stroke="#051921" strokeWidth="1.8" strokeLinecap="round" />
-              <circle cx="15" cy="2" r="6" fill="#059669" />
+            <g transform="translate(260, 120)">
+              <path d="M10 22C12 15 9 7 15 2" stroke="#04121d" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="15" cy="2" r="6" fill="#00a3e0" />
             </g>
-            <g transform="translate(440, 120)">
-              <path d="M12 22C11 15 14 7 8 2" stroke="#051921" strokeWidth="2" strokeLinecap="round" />
-              <circle cx="8" cy="2" r="6.5" fill="#10b981" />
+            <g transform="translate(440, 118)">
+              <path d="M12 22C11 15 14 7 8 2" stroke="#04121d" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="8" cy="2" r="6.5" fill="#0284c7" />
             </g>
           </svg>
         </div>
       </div>
 
       {/* =========================================================================
-          RIGHT PANEL: LOGIN FORM (EXACT MATCHING GREENOVA UI STRUCTURE)
+          RIGHT PANEL: LOGIN FORM (WAYVEE BRAND COLORS: NAVY #002d54 & CYAN #00a3e0)
           ========================================================================= */}
       <div className="flex-1 flex flex-col justify-between p-4 sm:p-8 lg:p-12 relative min-h-screen">
         
@@ -178,7 +183,7 @@ export default function Login({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-white text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all cursor-pointer group"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-sky-50/70 text-[#002d54] hover:text-[#00a3e0] font-bold text-xs sm:text-sm border border-slate-200 shadow-2xs hover:shadow-xs transition-all cursor-pointer group"
           >
             <span className="transition-transform group-hover:-translate-x-0.5">←</span>
             <span>Về trang đầu</span>
@@ -187,16 +192,16 @@ export default function Login({
           {/* Small Mobile Brand Icon */}
           <div className="md:hidden flex items-center gap-2">
             <img src={iconImg} alt="Wayvee" className="w-6 h-6 object-contain" />
-            <span className="font-extrabold text-base text-slate-900 tracking-tight">Wayvee</span>
+            <span className="font-black text-base text-[#002d54] tracking-tight">Wayvee</span>
           </div>
         </div>
 
         {/* Center: The Main Login Card */}
         <div className="my-auto py-6 flex justify-center items-center w-full">
-          <div className="bg-white rounded-[32px] p-7 sm:p-10 shadow-xl shadow-slate-200/50 border border-slate-100 max-w-[460px] w-full">
+          <div className="bg-white rounded-[32px] p-7 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 max-w-[460px] w-full">
             
             {/* Title & Subtitle */}
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#002d54] tracking-tight">
               Chào bạn quay lại
             </h2>
             <p className="text-slate-500 text-xs sm:text-sm mt-1.5 mb-6 leading-relaxed">
@@ -230,7 +235,7 @@ export default function Login({
                 <label htmlFor="login-email" className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">
                   Email
                 </label>
-                <div className="relative rounded-2xl bg-[#f0f5f7] border border-transparent focus-within:border-[#00a3e0] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#00a3e0]/10 flex items-center px-4 py-3.5 transition-all">
+                <div className="relative rounded-2xl bg-[#f1f5f9] border border-slate-200/60 focus-within:border-[#00a3e0] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#00a3e0]/15 flex items-center px-4 py-3.5 transition-all">
                   {/* Mail icon */}
                   <svg className="w-5 h-5 text-slate-400 shrink-0 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -257,12 +262,12 @@ export default function Login({
                   <button
                     type="button"
                     onClick={handleForgotPassword}
-                    className="text-xs font-semibold text-slate-600 hover:text-[#c44d18] transition-colors cursor-pointer"
+                    className="text-xs font-semibold text-slate-500 hover:text-[#00a3e0] transition-colors cursor-pointer"
                   >
                     Quên mật khẩu?
                   </button>
                 </div>
-                <div className="relative rounded-2xl bg-[#f0f5f7] border border-transparent focus-within:border-[#00a3e0] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#00a3e0]/10 flex items-center px-4 py-3.5 transition-all">
+                <div className="relative rounded-2xl bg-[#f1f5f9] border border-slate-200/60 focus-within:border-[#00a3e0] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#00a3e0]/15 flex items-center px-4 py-3.5 transition-all">
                   {/* Lock icon */}
                   <svg className="w-5 h-5 text-slate-400 shrink-0 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -281,7 +286,7 @@ export default function Login({
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-0.5 focus:outline-none"
+                    className="text-slate-400 hover:text-[#00a3e0] transition-colors cursor-pointer p-0.5 focus:outline-none"
                     title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                     tabIndex="-1"
                   >
@@ -299,12 +304,12 @@ export default function Login({
                 </div>
               </div>
 
-              {/* Submit Button: Warm Orange/Terracotta Accent (Exact Match to Design) */}
+              {/* Submit Button: Wayvee Cyan Blue Accent (#00a3e0) */}
               <div className="pt-2">
                 <button
                   type="submit"
                   disabled={pending}
-                  className="w-full py-4 rounded-2xl bg-[#c44d18] hover:bg-[#b04313] active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-[#c44d18]/25 hover:shadow-xl hover:shadow-[#c44d18]/35 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-2xl bg-[#00a3e0] hover:bg-[#0092ca] active:bg-[#0081b3] active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-[#00a3e0]/30 hover:shadow-xl hover:shadow-[#00a3e0]/40 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {pending ? (
                     <span className="flex items-center gap-2">
@@ -339,7 +344,7 @@ export default function Login({
                 onClick={() => {
                   if (onGoogle) runAction(onGoogle);
                 }}
-                className="w-full py-3.5 px-4 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-700 font-bold text-sm shadow-2xs flex items-center justify-center gap-3 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 px-4 rounded-2xl border border-slate-200 bg-white hover:bg-sky-50/40 hover:border-[#00a3e0]/40 active:scale-[0.99] text-slate-700 font-bold text-sm shadow-2xs flex items-center justify-center gap-3 transition-all cursor-pointer disabled:opacity-50"
               >
                 <GoogleIcon />
                 <span>Tiếp tục với Google</span>
@@ -352,7 +357,7 @@ export default function Login({
               <button
                 type="button"
                 onClick={onSignUp}
-                className="font-bold text-[#c44d18] hover:text-[#a03810] hover:underline cursor-pointer transition-colors"
+                className="font-bold text-[#00a3e0] hover:text-[#008ec4] hover:underline cursor-pointer transition-colors"
               >
                 Đăng ký
               </button>
