@@ -44,6 +44,33 @@ function fmtDateShort(isoString) {
   }
 }
 
+// ─── Path to Friendly Vietnamese Page Name Mapping ────────────────────────────
+export const PAGE_NAME_MAP = {
+  "/": "Trang chủ",
+  "/places": "Khám phá địa điểm",
+  "/trip/plan": "Lập kế hoạch lịch trình",
+  "/trip/info": "Khởi tạo chuyến đi",
+  "/pricing": "Bảng giá & Gói dịch vụ",
+  "/reviews": "Đánh giá & Góp ý",
+  "/payment": "Thanh toán dịch vụ",
+  "/profile": "Hồ sơ cá nhân",
+  "/search": "Tìm kiếm địa điểm",
+  "/support": "Trung tâm hỗ trợ",
+  "/login": "Đăng nhập tài khoản",
+  "/register": "Đăng ký thành viên",
+};
+
+export function getPageDisplayName(path, pageTitle) {
+  if (!path) return "Trang chủ";
+  const cleanPath = path.split("?")[0].trim();
+  if (PAGE_NAME_MAP[cleanPath]) return PAGE_NAME_MAP[cleanPath];
+  if (pageTitle && !pageTitle.toLowerCase().includes("admin") && !pageTitle.toLowerCase().includes("quản trị")) {
+    const simplified = pageTitle.replace(/\s*\|\s*Wayvee.*$/i, "").trim();
+    if (simplified) return simplified;
+  }
+  return cleanPath;
+}
+
 // ─── SVG Traffic Area & Line Chart ───────────────────────────────────────────
 function TrafficAreaChart({ data = [], height = 180 }) {
   const [hoveredPoint, setHoveredPoint] = useState(null);
@@ -423,11 +450,50 @@ export default function AdminAccessLogs() {
     showToast("Đã xuất file báo cáo lưu lượng truy cập CSV thành công!");
   };
 
+  // Normalized device counts mapping (from deviceCounts or deviceBreakdown)
+  const deviceCountsMap = useMemo(() => {
+    const map = { Desktop: 0, Mobile: 0, Tablet: 0 };
+    if (stats?.deviceCounts && typeof stats.deviceCounts === "object") {
+      Object.entries(stats.deviceCounts).forEach(([k, v]) => {
+        const key = k.charAt(0).toUpperCase() + k.slice(1).toLowerCase();
+        if (map[key] !== undefined) map[key] += Number(v) || 0;
+      });
+    }
+    if (Array.isArray(stats?.deviceBreakdown)) {
+      stats.deviceBreakdown.forEach((item) => {
+        const key = item.deviceType
+          ? item.deviceType.charAt(0).toUpperCase() + item.deviceType.slice(1).toLowerCase()
+          : "Desktop";
+        if (map[key] !== undefined && (!stats?.deviceCounts || Object.keys(stats.deviceCounts).length === 0)) {
+          map[key] += Number(item.count) || 0;
+        }
+      });
+    }
+    return map;
+  }, [stats]);
+
   // Calculate percentages for device breakdown
   const totalDeviceVisits = useMemo(() => {
-    if (!stats || !stats.deviceCounts) return 0;
-    return Object.values(stats.deviceCounts).reduce((acc, c) => acc + c, 0);
-  }, [stats]);
+    return Object.values(deviceCountsMap).reduce((acc, c) => acc + c, 0);
+  }, [deviceCountsMap]);
+
+  const topDeviceName = useMemo(() => {
+    if (stats?.topDevice) return stats.topDevice;
+    const entries = Object.entries(deviceCountsMap);
+    if (entries.length === 0) return "Desktop";
+    entries.sort((a, b) => b[1] - a[1]);
+    return entries[0][0];
+  }, [stats, deviceCountsMap]);
+
+  // Filter out any admin-related records so only customer/guest logs are shown
+  const displayLogs = useMemo(() => {
+    return logs.filter((l) => {
+      if (l.path && l.path.startsWith("/admin")) return false;
+      if (l.userEmail && l.userEmail.toLowerCase().includes("admin")) return false;
+      if (l.userFullName && (l.userFullName.toLowerCase().includes("quản trị") || l.userFullName.toLowerCase().includes("admin"))) return false;
+      return true;
+    });
+  }, [logs]);
 
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 font-sans transition-colors">
@@ -533,7 +599,7 @@ export default function AdminAccessLogs() {
               </div>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="text-2xl font-bold text-slate-900 dark:text-white">
-                  {fmtNum(stats?.uniqueVisitors ?? 0)}
+                  {fmtNum(stats?.uniqueVisitors ?? stats?.totalUniqueVisitors ?? stats?.todayUniqueVisitors ?? 0)}
                 </span>
                 <span className="text-xs text-sky-600 dark:text-sky-400 font-medium">
                   IPs phân biệt
@@ -581,11 +647,11 @@ export default function AdminAccessLogs() {
               </div>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="text-2xl font-bold text-slate-900 dark:text-white">
-                  {stats?.topDevice || "Desktop"}
+                  {topDeviceName}
                 </span>
                 <span className="text-xs text-amber-600 dark:text-amber-400 font-semibold">
-                  {totalDeviceVisits > 0 && stats?.deviceCounts?.[stats?.topDevice]
-                    ? `${Math.round((stats.deviceCounts[stats.topDevice] / totalDeviceVisits) * 100)}%`
+                  {totalDeviceVisits > 0
+                    ? `${Math.round(((deviceCountsMap[topDeviceName] || 0) / totalDeviceVisits) * 100)}%`
                     : "—"}
                 </span>
               </div>
@@ -663,29 +729,41 @@ export default function AdminAccessLogs() {
                       Chưa có thống kê trang
                     </div>
                   ) : (
-                    stats.topPages.slice(0, 5).map((pageItem, idx) => {
-                      const maxPageCount = Math.max(...stats.topPages.map((p) => p.count), 1);
-                      const percent = Math.round((pageItem.count / maxPageCount) * 100);
+                    stats.topPages
+                      .filter((p) => !p.path?.startsWith("/admin"))
+                      .slice(0, 5)
+                      .map((pageItem, idx) => {
+                        const pageCount = Number(pageItem.count ?? pageItem.visits ?? 0);
+                        const maxPageCount = Math.max(
+                          ...stats.topPages.map((p) => Number(p.count ?? p.visits ?? 0)),
+                          1
+                        );
+                        const percent = Math.min(Math.round((pageCount / maxPageCount) * 100), 100);
+                        const displayName = getPageDisplayName(pageItem.path, pageItem.pageTitle);
 
-                      return (
-                        <div key={idx} className="space-y-1">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-mono text-slate-700 dark:text-slate-300 truncate max-w-[190px]" title={pageItem.path}>
-                              {pageItem.path === "/" ? "Trang chủ (/)" : pageItem.path}
-                            </span>
-                            <span className="font-semibold text-slate-900 dark:text-white">
-                              {fmtNum(pageItem.count)} <span className="text-[10px] text-slate-400 font-normal">lượt</span>
-                            </span>
+                        return (
+                          <div key={idx} className="space-y-1">
+                            <div className="flex items-center justify-between text-xs">
+                              <span
+                                className="font-medium text-slate-800 dark:text-slate-200 truncate max-w-[190px]"
+                                title={`${displayName} (${pageItem.path})`}
+                              >
+                                {displayName}
+                              </span>
+                              <span className="font-semibold text-slate-900 dark:text-white">
+                                {fmtNum(pageCount)}{" "}
+                                <span className="text-[10px] text-slate-400 font-normal">lượt</span>
+                              </span>
+                            </div>
+                            <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                              <div
+                                className="bg-sky-500 h-full rounded-full transition-all duration-300"
+                                style={{ width: `${percent}%` }}
+                              />
+                            </div>
                           </div>
-                          <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                            <div
-                              className="bg-sky-500 h-full rounded-full transition-all duration-300"
-                              style={{ width: `${percent}%` }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })
+                        );
+                      })
                   )}
                 </div>
               </div>
@@ -697,7 +775,7 @@ export default function AdminAccessLogs() {
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   {["Desktop", "Mobile", "Tablet"].map((dev) => {
-                    const count = stats?.deviceCounts?.[dev] || 0;
+                    const count = deviceCountsMap[dev] || 0;
                     const pct = totalDeviceVisits > 0 ? Math.round((count / totalDeviceVisits) * 100) : 0;
                     return (
                       <div
@@ -711,7 +789,7 @@ export default function AdminAccessLogs() {
                           {dev}
                         </div>
                         <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                          {pct}% ({count})
+                          {pct}% ({fmtNum(count)})
                         </div>
                       </div>
                     );
@@ -798,14 +876,14 @@ export default function AdminAccessLogs() {
                         </div>
                       </td>
                     </tr>
-                  ) : logs.length === 0 ? (
+                  ) : displayLogs.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="px-4 py-12 text-center text-slate-400">
                         Không tìm thấy bản ghi truy cập nào phù hợp với bộ lọc.
                       </td>
                     </tr>
                   ) : (
-                    logs.map((log) => (
+                    displayLogs.map((log) => (
                       <tr
                         key={log.id}
                         className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
@@ -828,7 +906,7 @@ export default function AdminAccessLogs() {
                           </div>
                         </td>
 
-                        {/* User */}
+                        {/* User - only guests/members, never admin */}
                         <td className="px-4 py-3 whitespace-nowrap">
                           {log.userFullName || log.userEmail ? (
                             <div>
@@ -839,18 +917,9 @@ export default function AdminAccessLogs() {
                                 {log.userEmail}
                               </div>
                             </div>
-                          ) : (log.path?.startsWith('/admin') || log.pageTitle?.includes('Quản trị')) ? (
-                            <div>
-                              <div className="font-semibold text-sky-600 dark:text-sky-400">
-                                {currentUser?.fullName || "Quản trị viên"}
-                              </div>
-                              <div className="text-[10px] text-slate-400">
-                                {currentUser?.email || "admin@gmail.com"}
-                              </div>
-                            </div>
                           ) : log.userId ? (
                             <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
-                              Người dùng #{log.userId}
+                              Khách #{log.userId}
                             </span>
                           ) : (
                             <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
