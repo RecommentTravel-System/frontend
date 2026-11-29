@@ -62,7 +62,7 @@ export default function Login({
 
         {/* Top: Logo & Brand Name */}
         <div className="relative z-10 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-2 flex items-center justify-center shadow-md">
+          <div className="w-11 h-11 rounded-full bg-white p-2 flex items-center justify-center shadow-lg shadow-black/15 shrink-0">
             <img src={iconImg} alt="Wayvee Logo" className="w-full h-full object-contain" />
           </div>
           <span className="text-2xl font-black text-white tracking-tight">Wayvee</span>
@@ -191,7 +191,9 @@ export default function Login({
 
           {/* Small Mobile Brand Icon */}
           <div className="md:hidden flex items-center gap-2">
-            <img src={iconImg} alt="Wayvee" className="w-6 h-6 object-contain" />
+            <div className="w-8 h-8 rounded-full bg-white shadow-xs p-1.5 flex items-center justify-center border border-slate-200">
+              <img src={iconImg} alt="Wayvee" className="w-full h-full object-contain" />
+            </div>
             <span className="font-black text-base text-[#002d54] tracking-tight">Wayvee</span>
           </div>
         </div>
